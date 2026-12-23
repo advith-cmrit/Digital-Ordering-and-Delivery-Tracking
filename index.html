@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17302a">
+<title>QuickBite | Order & Track</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#" aria-label="QuickBite home"><span class="brand-mark">Q</span>QuickBite</a>
+    <div class="header-actions">
+      <span class="delivery-badge">25–30 min delivery</span>
+      <button id="cartJump" class="cart-button" type="button" aria-label="View cart">
+        Cart <span id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="catalog" aria-labelledby="menu-title">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Fresh from the kitchen</p>
+        <h1 id="menu-title">What are you craving?</h1>
+        <p>Made fresh, packed with care, and delivered fast.</p>
+      </div>
+      <span class="hero-icon" aria-hidden="true">🍲</span>
+    </div>
+
+    <div class="catalog-toolbar">
+      <label class="search-box">
+        <span class="sr-only">Search menu</span>
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Search dishes">
+      </label>
+      <div class="filters" aria-label="Menu categories">
+        <button class="filter active" type="button" data-category="All">All</button>
+        <button class="filter" type="button" data-category="Meals">Meals</button>
+        <button class="filter" type="button" data-category="Snacks">Snacks</button>
+        <button class="filter" type="button" data-category="Drinks">Drinks</button>
+      </div>
+    </div>
+
+    <div id="menu" class="menu-grid"></div>
+    <p id="noResults" class="no-results" hidden>No dishes match your search.</p>
+  </section>
+
+  <aside id="cartPanel" class="order-panel" aria-label="Order summary">
+    <section class="cart-card">
+      <div class="section-heading">
+        <h2>Your cart</h2>
+        <button id="clearCart" class="text-button" type="button" hidden>Clear</button>
+      </div>
+      <ul id="cart"></ul>
+      <div class="total"><span>Total</span><strong id="total">₹0</strong></div>
+    </section>
+
+    <form id="checkout" novalidate>
+      <h2>Delivery details</h2>
+      <label>Name
+        <input name="name" autocomplete="name" placeholder="Your full name">
+      </label>
+      <label>Mobile number
+        <div class="phone-field"><span>+91</span><input name="phone" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="98765 43210"></div>
+      </label>
+      <label>Address
+        <textarea name="address" rows="3" autocomplete="street-address" placeholder="House, street, landmark"></textarea>
+      </label>
+      <label>Payment
+        <select name="payment">
+          <option value="">Choose payment method</option>
+          <option>UPI (demo)</option>
+          <option>Cash on delivery</option>
+        </select>
+      </label>
+      <p id="error" role="alert"></p>
+      <button id="place" class="primary-button" type="submit">
+        <span>Place order</span><strong id="placeTotal">₹0</strong>
+      </button>
+    </form>
+
+    <section id="tracking" class="tracking-card" hidden aria-live="polite">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <p class="eyebrow">Order confirmed</p>
+      <h2>Track order <span id="orderId"></span></h2>
+      <p id="summary"></p>
+      <p id="payStatus" class="payment-status"></p>
+      <ol id="steps"></ol>
+      <button id="newOrder" class="secondary-button" type="button">Start a new order</button>
+    </section>
+  </aside>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
